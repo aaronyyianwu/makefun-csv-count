@@ -26,7 +26,10 @@ for (let i = 0; i < data.length; i++) {
     fields++;
   }
 }
-void sawAny;
+// A final line without a trailing newline still counts.
+if (sawAny && data[data.length - 1] !== 10) {
+  counts.push(fields);
+}
 writeFileSync(
   "/output/" + name.slice(0, -3) + ".out",
   counts.map((n) => n + "\n").join("")
